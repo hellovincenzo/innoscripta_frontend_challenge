@@ -1,19 +1,25 @@
-import { Button } from "@/components/ui/button"
+import { Container, SectionHeading, Tag } from "@/components/common"
 
-export default function Page() {
+export default function HomePage() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
+    <Container className="py-12">
+      <div className="flex flex-col gap-3">
+        <Tag className="w-fit">Foundation ready</Tag>
+        <h1 className="max-w-2xl font-heading text-5xl leading-[0.95] tracking-tight uppercase sm:text-6xl">
+          One feed for every story worth reading
+        </h1>
+        <p className="max-w-xl text-muted-foreground">
+          The global shell, design system and data-fetching foundation are in
+          place. News sections will plug into this layout next.
+        </p>
       </div>
-    </div>
+
+      <section className="mt-16">
+        <SectionHeading title="Top News" />
+        <p className="mt-4 text-sm text-muted-foreground">
+          Article cards will render here once the feed feature lands.
+        </p>
+      </section>
+    </Container>
   )
 }
