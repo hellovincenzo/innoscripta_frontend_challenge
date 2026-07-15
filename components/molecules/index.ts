@@ -1,5 +1,6 @@
 export { NavLinks } from "./nav-links"
 export { ArticleCard } from "./article-card"
+export { ArticleMeta } from "./article-meta"
 export { ArticleCardSkeleton } from "./article-card/skeleton"
 export { CategoryFilter } from "./category-filter"
 export { SearchBar } from "./search-bar"

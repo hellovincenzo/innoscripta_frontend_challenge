@@ -1,6 +1,7 @@
 "use client"
 
 import { useFiltersStore } from "@/store"
+import { FIELD_CONTROL } from "@/lib/ui"
 import { cn } from "@/lib/utils"
 
 /** "From date" lower bound bound to the filters store. Uses the native picker. */
@@ -17,7 +18,7 @@ export function DatePicker({ className }: { className?: string }) {
         value={fromDate ?? ""}
         max={new Date().toISOString().slice(0, 10)}
         onChange={(event) => setFromDate(event.target.value || null)}
-        className="h-9 rounded-md border border-border bg-card px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/20"
+        className={FIELD_CONTROL}
       />
     </label>
   )

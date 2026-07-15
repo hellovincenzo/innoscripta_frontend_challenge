@@ -1,6 +1,8 @@
+import { memo } from "react"
 import Link from "next/link"
 
 import { Tag } from "@/components/common"
+import { ArticleMeta } from "@/components/molecules/article-meta"
 import type { Article } from "@/types"
 import { articleHref } from "@/lib/navigation"
 import { cn, focusRing } from "@/lib/utils"
@@ -47,21 +49,8 @@ function ArticleImage({
   )
 }
 
-function Meta({ article }: { article: Article }) {
-  return (
-    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
-      <span className="font-medium text-foreground">{article.source.name}</span>
-      {article.author ? <span>· {article.author}</span> : null}
-      <span aria-hidden>·</span>
-      <time dateTime={article.publishedAt}>
-        {formatArticleDate(article.publishedAt)}
-      </time>
-    </div>
-  )
-}
-
 /** Reusable article card. `featured` is image-forward, `compact` is a row. */
-export function ArticleCard({
+export const ArticleCard = memo(function ArticleCard({
   article,
   variant = "default",
   className,
@@ -90,7 +79,7 @@ export function ArticleCard({
           <h3 className="line-clamp-2 text-sm leading-snug font-semibold group-hover:underline">
             {article.title}
           </h3>
-          <Meta article={article} />
+          <ArticleMeta article={article} className="text-xs" />
         </div>
       </Link>
     )
@@ -151,8 +140,8 @@ export function ArticleCard({
             {article.description}
           </p>
         ) : null}
-        <Meta article={article} />
+        <ArticleMeta article={article} className="text-xs" />
       </div>
     </Link>
   )
-}
+})
