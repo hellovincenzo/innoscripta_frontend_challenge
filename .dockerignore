@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.husky
+npm-debug.log
+Dockerfile
+.dockerignore
+docker-compose.yml
+README.md
+context
+*.local
+.env*
