@@ -6,3 +6,8 @@ export const NAV_ITEMS = [
 ] as const
 
 export type NavItem = (typeof NAV_ITEMS)[number]
+
+/** Internal route to an article's detail page. Ids contain `:` and `/`. */
+export function articleHref(id: string): string {
+  return `/article/${encodeURIComponent(id)}`
+}

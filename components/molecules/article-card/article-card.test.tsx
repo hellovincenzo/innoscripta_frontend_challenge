@@ -18,13 +18,11 @@ const article: Article = {
 }
 
 describe("ArticleCard", () => {
-  it("renders the title and category as an external link", () => {
+  it("renders the title and category, linking to the detail page", () => {
     render(<ArticleCard article={article} />)
 
     const link = screen.getByRole("link", { name: /Shakhtar stuns Barcelona/ })
-    expect(link).toHaveAttribute("href", "https://example.com/story")
-    expect(link).toHaveAttribute("target", "_blank")
-    expect(link).toHaveAttribute("rel", "noopener noreferrer")
+    expect(link).toHaveAttribute("href", "/article/guardian%3A1")
     expect(screen.getByText("Champions League")).toBeInTheDocument()
     expect(screen.getByText("The Guardian")).toBeInTheDocument()
   })
