@@ -3,7 +3,7 @@ import Link from "next/link"
 import { Tag } from "@/components/common"
 import type { Article } from "@/types"
 import { articleHref } from "@/lib/navigation"
-import { cn } from "@/lib/utils"
+import { cn, focusRing } from "@/lib/utils"
 import { formatArticleDate } from "@/utils"
 
 type ArticleCardVariant = "default" | "featured" | "compact"
@@ -52,7 +52,10 @@ function Meta({ article }: { article: Article }) {
     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
       <span className="font-medium text-foreground">{article.source.name}</span>
       {article.author ? <span>· {article.author}</span> : null}
-      <span>· {formatArticleDate(article.publishedAt)}</span>
+      <span aria-hidden>·</span>
+      <time dateTime={article.publishedAt}>
+        {formatArticleDate(article.publishedAt)}
+      </time>
     </div>
   )
 }
@@ -70,7 +73,8 @@ export function ArticleCard({
       <Link
         href={href}
         className={cn(
-          "group flex gap-3 border-b border-border py-3 last:border-0",
+          "group flex gap-3 rounded-md border-b border-border py-3 last:border-0",
+          focusRing,
           className
         )}
       >
@@ -98,13 +102,14 @@ export function ArticleCard({
         href={href}
         className={cn(
           "group relative flex min-h-64 flex-col justify-end overflow-hidden rounded-lg",
+          focusRing,
           className
         )}
       >
         <ArticleImage
           src={article.image}
           alt={article.title}
-          className="absolute inset-0 size-full transition-transform duration-300 group-hover:scale-105"
+          className="absolute inset-0 size-full transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
         <div className="relative flex flex-col gap-2 p-5 text-white">
@@ -121,7 +126,14 @@ export function ArticleCard({
   }
 
   return (
-    <Link href={href} className={cn("group flex flex-col gap-3", className)}>
+    <Link
+      href={href}
+      className={cn(
+        "group flex flex-col gap-3 rounded-md",
+        focusRing,
+        className
+      )}
+    >
       <ArticleImage
         src={article.image}
         alt={article.title}

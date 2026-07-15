@@ -30,7 +30,10 @@ export function ArticleDetail({ article, related }: ArticleDetailProps) {
               {article.source.name}
             </span>
             {article.author ? <span>· {article.author}</span> : null}
-            <span>· {formatArticleDate(article.publishedAt)}</span>
+            <span aria-hidden>·</span>
+            <time dateTime={article.publishedAt}>
+              {formatArticleDate(article.publishedAt)}
+            </time>
           </div>
           <ShareButton title={article.title} url={article.url} />
         </div>
