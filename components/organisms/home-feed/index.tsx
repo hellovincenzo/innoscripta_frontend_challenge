@@ -3,8 +3,9 @@
 import { useMemo } from "react"
 
 import { Container, ErrorState } from "@/components/common"
-import { ArticleCardSkeleton, CategoryFilter } from "@/components/molecules"
+import { ArticleCardSkeleton } from "@/components/molecules"
 import { ArticleGrid } from "@/components/organisms/article-grid"
+import { FilterBar } from "@/components/organisms/filter-bar"
 import { Hero } from "@/components/organisms/hero"
 import { TrendingSection } from "@/components/organisms/trending-section"
 import { useArticles } from "@/hooks"
@@ -38,7 +39,7 @@ export function HomeFeed() {
 
   return (
     <Container className="flex flex-col gap-12 py-8">
-      <CategoryFilter />
+      <FilterBar />
 
       {isLoading ? (
         <FeedSkeleton />
