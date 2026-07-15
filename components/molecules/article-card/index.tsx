@@ -1,5 +1,8 @@
+import Link from "next/link"
+
 import { Tag } from "@/components/common"
 import type { Article } from "@/types"
+import { articleHref } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
 import { formatArticleDate } from "@/utils"
 
@@ -60,16 +63,12 @@ export function ArticleCard({
   variant = "default",
   className,
 }: ArticleCardProps) {
-  const external = {
-    href: article.url,
-    target: "_blank",
-    rel: "noopener noreferrer",
-  }
+  const href = articleHref(article.id)
 
   if (variant === "compact") {
     return (
-      <a
-        {...external}
+      <Link
+        href={href}
         className={cn(
           "group flex gap-3 border-b border-border py-3 last:border-0",
           className
@@ -89,14 +88,14 @@ export function ArticleCard({
           </h3>
           <Meta article={article} />
         </div>
-      </a>
+      </Link>
     )
   }
 
   if (variant === "featured") {
     return (
-      <a
-        {...external}
+      <Link
+        href={href}
         className={cn(
           "group relative flex min-h-64 flex-col justify-end overflow-hidden rounded-lg",
           className
@@ -117,12 +116,12 @@ export function ArticleCard({
             {article.source.name} · {formatArticleDate(article.publishedAt)}
           </div>
         </div>
-      </a>
+      </Link>
     )
   }
 
   return (
-    <a {...external} className={cn("group flex flex-col gap-3", className)}>
+    <Link href={href} className={cn("group flex flex-col gap-3", className)}>
       <ArticleImage
         src={article.image}
         alt={article.title}
@@ -142,6 +141,6 @@ export function ArticleCard({
         ) : null}
         <Meta article={article} />
       </div>
-    </a>
+    </Link>
   )
 }
