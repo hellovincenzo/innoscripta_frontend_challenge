@@ -1,3 +1,7 @@
 export { SiteHeader } from "./site-header"
 export { SiteFooter } from "./site-footer"
 export { MobileNav } from "./mobile-nav"
+export { Hero } from "./hero"
+export { ArticleGrid } from "./article-grid"
+export { TrendingSection } from "./trending-section"
+export { HomeFeed } from "./home-feed"

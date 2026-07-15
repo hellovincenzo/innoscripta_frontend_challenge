@@ -14,13 +14,11 @@ function cleanByline(byline: string | null | undefined): string | null {
 }
 
 function resolveImage(raw: NytArticle): string | null {
-  const media = raw.multimedia?.find((item) => item.url)
-  if (!media) {
+  const url = raw.multimedia?.default?.url ?? raw.multimedia?.thumbnail?.url
+  if (!url) {
     return null
   }
-  return media.url.startsWith("http")
-    ? media.url
-    : `${NYT_ASSET_BASE}${media.url}`
+  return url.startsWith("http") ? url : `${NYT_ASSET_BASE}${url}`
 }
 
 /** Normalizes one NYT article-search doc into the shared {@link Article}. */

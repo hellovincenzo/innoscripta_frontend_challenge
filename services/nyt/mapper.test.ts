@@ -11,7 +11,10 @@ const raw: NytArticle = {
   section_name: "Sports",
   headline: { main: "Headline" },
   byline: { original: "By John Smith" },
-  multimedia: [{ url: "images/photo.jpg", type: "image" }],
+  multimedia: {
+    default: { url: "https://static01.nyt.com/photo.jpg" },
+    thumbnail: { url: "https://static01.nyt.com/thumb.jpg" },
+  },
 }
 
 describe("mapNytArticle", () => {
@@ -19,23 +22,33 @@ describe("mapNytArticle", () => {
     expect(mapNytArticle(raw).author).toBe("John Smith")
   })
 
-  it("prefixes relative image urls with the NYT asset host", () => {
-    expect(mapNytArticle(raw).image).toBe(
-      "https://www.nytimes.com/images/photo.jpg"
-    )
+  it("prefers the default rendition image", () => {
+    expect(mapNytArticle(raw).image).toBe("https://static01.nyt.com/photo.jpg")
   })
 
-  it("keeps absolute image urls as-is and defaults the category", () => {
+  it("falls back to the thumbnail when no default rendition exists", () => {
+    const article = mapNytArticle({
+      ...raw,
+      multimedia: { thumbnail: { url: "https://static01.nyt.com/t.jpg" } },
+    })
+    expect(article.image).toBe("https://static01.nyt.com/t.jpg")
+  })
+
+  it("prefixes relative image urls with the NYT asset host", () => {
+    const article = mapNytArticle({
+      ...raw,
+      multimedia: { default: { url: "images/photo.jpg" } },
+    })
+    expect(article.image).toBe("https://www.nytimes.com/images/photo.jpg")
+  })
+
+  it("defaults the category and returns null image when media is missing", () => {
     const article = mapNytArticle({
       ...raw,
       section_name: undefined,
-      multimedia: [{ url: "https://cdn.nyt.com/p.jpg", type: "image" }],
+      multimedia: undefined,
     })
-    expect(article.image).toBe("https://cdn.nyt.com/p.jpg")
+    expect(article.image).toBeNull()
     expect(article.category).toBe("General")
-  })
-
-  it("returns null image when there is no usable media", () => {
-    expect(mapNytArticle({ ...raw, multimedia: [] }).image).toBeNull()
   })
 })
