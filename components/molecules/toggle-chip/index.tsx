@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react"
 
-import { cn } from "@/lib/utils"
+import { cn, focusRing } from "@/lib/utils"
 
 type ToggleChipProps = {
   label: string
@@ -25,6 +25,7 @@ export function ToggleChip({
       aria-pressed={selected}
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium capitalize transition-colors",
+        focusRing,
         selected
           ? "border-primary bg-primary text-primary-foreground"
           : "border-border text-muted-foreground hover:text-foreground",

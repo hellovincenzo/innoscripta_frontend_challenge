@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import { NAV_ITEMS } from "@/lib/navigation"
-import { cn } from "@/lib/utils"
+import { cn, focusRing } from "@/lib/utils"
 
 type NavLinksProps = {
   orientation?: "horizontal" | "vertical"
@@ -39,7 +39,8 @@ export function NavLinks({
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "transition-colors hover:text-foreground",
+                "rounded-sm px-0.5 transition-colors hover:text-foreground",
+                focusRing,
                 active ? "text-foreground" : "text-muted-foreground"
               )}
             >

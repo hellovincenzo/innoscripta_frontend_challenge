@@ -49,7 +49,11 @@ export function SearchResults({ keyword }: { keyword: string }) {
 
   return (
     <section aria-label="Search results">
-      <p className="mb-6 text-sm text-muted-foreground">
+      <p
+        className="mb-6 text-sm text-muted-foreground"
+        role="status"
+        aria-live="polite"
+      >
         {articles.length} result{articles.length === 1 ? "" : "s"} for{" "}
         <span className="font-medium text-foreground">“{trimmed}”</span>
       </p>
@@ -64,10 +68,15 @@ export function SearchResults({ keyword }: { keyword: string }) {
 
 function ResultsSkeleton() {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {Array.from({ length: 6 }).map((_, index) => (
-        <ArticleCardSkeleton key={index} />
-      ))}
+    <div aria-busy="true">
+      <p className="sr-only" role="status">
+        Searching…
+      </p>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }).map((_, index) => (
+          <ArticleCardSkeleton key={index} />
+        ))}
+      </div>
     </div>
   )
 }

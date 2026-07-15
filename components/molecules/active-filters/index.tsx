@@ -5,7 +5,7 @@ import { X } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { useSources } from "@/hooks"
 import { useFiltersStore } from "@/store"
-import { cn } from "@/lib/utils"
+import { cn, focusRing } from "@/lib/utils"
 
 type Pill = { key: string; label: string; onRemove: () => void }
 
@@ -55,7 +55,10 @@ export function ActiveFilters({ className }: { className?: string }) {
             type="button"
             aria-label={`Remove ${pill.label} filter`}
             onClick={pill.onRemove}
-            className="rounded-full transition-opacity hover:opacity-70"
+            className={cn(
+              "rounded-full transition-opacity hover:opacity-70",
+              focusRing
+            )}
           >
             <X className="size-3" />
           </button>
@@ -64,7 +67,10 @@ export function ActiveFilters({ className }: { className?: string }) {
       <button
         type="button"
         onClick={reset}
-        className="text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+        className={cn(
+          "rounded-sm text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline",
+          focusRing
+        )}
       >
         Clear filters
       </button>
