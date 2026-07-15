@@ -2,10 +2,8 @@
 
 import { useSources } from "@/hooks"
 import { useFiltersStore } from "@/store"
+import { FIELD_CONTROL } from "@/lib/ui"
 import { cn } from "@/lib/utils"
-
-const selectClass =
-  "h-9 rounded-md border border-border bg-card px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/20"
 
 /** Provider selector bound to the filters store. Empty value means all sources. */
 export function SourceFilter({ className }: { className?: string }) {
@@ -19,7 +17,7 @@ export function SourceFilter({ className }: { className?: string }) {
       <select
         value={source ?? ""}
         onChange={(event) => setSource(event.target.value || null)}
-        className={selectClass}
+        className={FIELD_CONTROL}
       >
         <option value="">All sources</option>
         {sources.map((option) => (

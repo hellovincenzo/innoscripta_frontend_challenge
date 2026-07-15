@@ -2,13 +2,15 @@
 
 import { useMemo } from "react"
 
-import { Container, ErrorState } from "@/components/common"
+import { Container, EnvSetupNotice, ErrorState } from "@/components/common"
 import { ArticleCardSkeleton } from "@/components/molecules"
 import { ArticleGrid } from "@/components/organisms/article-grid"
 import { FilterBar } from "@/components/organisms/filter-bar"
 import { Hero } from "@/components/organisms/hero"
 import { TrendingSection } from "@/components/organisms/trending-section"
+import { CARD_GRID } from "@/lib/ui"
 import { useArticles } from "@/hooks"
+import { hasConfiguredProvider } from "@/services"
 import type { Article } from "@/types"
 
 type FeedSlices = {
@@ -36,6 +38,14 @@ export function HomeFeed() {
   const slices = useMemo(() => partition(data?.articles ?? []), [data])
 
   const allFailed = isError || (articles.length === 0 && !!data?.errors.length)
+
+  if (!hasConfiguredProvider()) {
+    return (
+      <Container className="py-12">
+        <EnvSetupNotice />
+      </Container>
+    )
+  }
 
   return (
     <Container className="flex flex-col gap-12 py-8">
@@ -88,7 +98,7 @@ function FeedSkeleton() {
           <ArticleCardSkeleton />
         </div>
       </div>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={CARD_GRID}>
         {Array.from({ length: 6 }).map((_, index) => (
           <ArticleCardSkeleton key={index} />
         ))}

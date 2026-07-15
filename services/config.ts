@@ -19,3 +19,14 @@ export const PROVIDER_CONFIG = {
 } as const
 
 export const DEFAULT_PAGE_SIZE = 20
+
+/** Number of providers that have an API key configured. */
+export function configuredProviderCount(): number {
+  return Object.values(PROVIDER_CONFIG).filter((provider) => provider.apiKey)
+    .length
+}
+
+/** True when at least one provider key is set; false means no `.env` configured. */
+export function hasConfiguredProvider(): boolean {
+  return configuredProviderCount() > 0
+}

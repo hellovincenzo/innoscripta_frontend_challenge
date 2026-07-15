@@ -2,14 +2,20 @@
 
 import { Search } from "lucide-react"
 
-import { EmptyState, ErrorState } from "@/components/common"
+import { EmptyState, EnvSetupNotice, ErrorState } from "@/components/common"
 import { ArticleCard, ArticleCardSkeleton } from "@/components/molecules"
 import { useSearch } from "@/hooks"
+import { hasConfiguredProvider } from "@/services"
+import { CARD_GRID } from "@/lib/ui"
 
 /** Renders search results for a (debounced) keyword with all async states. */
 export function SearchResults({ keyword }: { keyword: string }) {
   const trimmed = keyword.trim()
   const { data, isLoading, isError, refetch } = useSearch(trimmed)
+
+  if (!hasConfiguredProvider()) {
+    return <EnvSetupNotice />
+  }
 
   if (!trimmed) {
     return (
@@ -57,7 +63,7 @@ export function SearchResults({ keyword }: { keyword: string }) {
         {articles.length} result{articles.length === 1 ? "" : "s"} for{" "}
         <span className="font-medium text-foreground">“{trimmed}”</span>
       </p>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={CARD_GRID}>
         {articles.map((article) => (
           <ArticleCard key={article.id} article={article} />
         ))}
@@ -72,7 +78,7 @@ function ResultsSkeleton() {
       <p className="sr-only" role="status">
         Searching…
       </p>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={CARD_GRID}>
         {Array.from({ length: 6 }).map((_, index) => (
           <ArticleCardSkeleton key={index} />
         ))}
