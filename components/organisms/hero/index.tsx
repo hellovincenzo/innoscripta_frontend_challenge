@@ -13,7 +13,7 @@ export function Hero({ lead, secondary = [] }: HeroProps) {
       <ArticleCard
         article={lead}
         variant="featured"
-        className="lg:col-span-2 lg:min-h-[26rem]"
+        className="min-h-72 sm:min-h-96 lg:col-span-2 lg:min-h-104"
       />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
         {secondary.slice(0, 2).map((article) => (
@@ -21,7 +21,7 @@ export function Hero({ lead, secondary = [] }: HeroProps) {
             key={article.id}
             article={article}
             variant="featured"
-            className="min-h-48"
+            className="min-h-56 lg:min-h-0"
           />
         ))}
       </div>

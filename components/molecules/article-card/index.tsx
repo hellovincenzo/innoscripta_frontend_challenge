@@ -109,7 +109,7 @@ export function ArticleCard({
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
         <div className="relative flex flex-col gap-2 p-5 text-white">
           <Tag className="w-fit">{article.category}</Tag>
-          <h3 className="font-heading text-2xl leading-tight uppercase">
+          <h3 className="line-clamp-3 font-heading text-xl leading-tight uppercase sm:text-2xl">
             {article.title}
           </h3>
           <div className="text-xs text-white/80">
