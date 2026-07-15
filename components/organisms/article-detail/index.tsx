@@ -15,12 +15,12 @@ type ArticleDetailProps = {
 /** Article detail view: hero image, metadata, body, share and related links. */
 export function ArticleDetail({ article, related }: ArticleDetailProps) {
   return (
-    <article className="flex flex-col gap-8">
+    <article className="mx-auto flex w-full max-w-3xl flex-col gap-8">
       <BackButton />
 
       <header className="flex flex-col gap-4">
         <Tag className="w-fit">{article.category}</Tag>
-        <h1 className="font-heading text-4xl leading-[1.05] uppercase sm:text-5xl">
+        <h1 className="font-heading text-3xl leading-[1.05] uppercase sm:text-4xl md:text-5xl">
           {article.title}
         </h1>
 
